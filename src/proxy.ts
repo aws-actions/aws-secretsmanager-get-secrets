@@ -1,4 +1,5 @@
 import * as core from '@actions/core';
+import type { ClientRequest } from 'http';
 import { NodeHttpHandler } from '@smithy/node-http-handler';
 import { ProxyAgent } from 'proxy-agent';
 
@@ -189,6 +190,19 @@ function shouldProxy(hostname: string, port: number, noProxy?: string): boolean 
     });
 }
 
+function requireProxyTunnel(req: ClientRequest, requestUrl: string): void {
+    // Abort before https-proxy-agent can replay a failed CONNECT as a Secrets Manager response.
+    req.once('proxyConnect', ({ statusCode }: { statusCode: number }) => {
+        if (statusCode === 200) {
+            return;
+        }
+
+        const { hostname, port } = new URL(requestUrl);
+        const error = new Error(`Proxy CONNECT to ${hostname}:${port || DEFAULT_PORTS.https} failed with HTTP ${statusCode}`);
+        req.destroy(Object.assign(error, { $metadata: { httpStatusCode: statusCode } }));
+    });
+}
+
 /**
  * Builds the SDK request handler that sends Secrets Manager API calls through the proxy
  *
@@ -200,7 +214,13 @@ export function buildProxyRequestHandler(settings: ProxySettings): NodeHttpHandl
     const agent = new ProxyAgent({
         keepAlive: true,
         maxSockets: 50,
-        getProxyForUrl: (url: string) => getProxyForUrl(settings, url),
+        getProxyForUrl: (url, req) => {
+            const proxy = getProxyForUrl(settings, url);
+            if (proxy && req.protocol === 'https:') {
+                requireProxyTunnel(req, url);
+            }
+            return proxy;
+        },
     });
 
     return new NodeHttpHandler({

@@ -58564,6 +58564,17 @@ function shouldProxy(hostname, port, noProxy) {
         return !hostname.endsWith(suffix);
     });
 }
+function requireProxyTunnel(req, requestUrl) {
+    // Abort before https-proxy-agent can replay a failed CONNECT as a Secrets Manager response.
+    req.once('proxyConnect', ({ statusCode }) => {
+        if (statusCode === 200) {
+            return;
+        }
+        const { hostname, port } = new URL(requestUrl);
+        const error = new Error(`Proxy CONNECT to ${hostname}:${port || DEFAULT_PORTS.https} failed with HTTP ${statusCode}`);
+        req.destroy(Object.assign(error, { $metadata: { httpStatusCode: statusCode } }));
+    });
+}
 /**
  * Builds the SDK request handler that sends Secrets Manager API calls through the proxy
  *
@@ -58575,7 +58586,13 @@ function buildProxyRequestHandler(settings) {
     const agent = new proxy_agent_1.ProxyAgent({
         keepAlive: true,
         maxSockets: 50,
-        getProxyForUrl: (url) => getProxyForUrl(settings, url),
+        getProxyForUrl: (url, req) => {
+            const proxy = getProxyForUrl(settings, url);
+            if (proxy && req.protocol === 'https:') {
+                requireProxyTunnel(req, url);
+            }
+            return proxy;
+        },
     });
     return new node_http_handler_1.NodeHttpHandler({
         httpAgent: agent,
