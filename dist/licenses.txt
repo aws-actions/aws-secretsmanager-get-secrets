@@ -222,7 +222,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 The following npm package may be included in this product:
 
- - @aws-sdk/client-secrets-manager@3.1169.0
+ - @aws-sdk/client-secrets-manager@3.1188.0
 
 This package contains the following license:
 
@@ -432,9 +432,9 @@ Apache License
 
 The following npm packages may be included in this product:
 
- - @aws-sdk/signature-v4-multi-region@3.996.52
- - @smithy/core@3.40.0
- - @smithy/types@4.20.0
+ - @aws-sdk/signature-v4-multi-region@3.996.53
+ - @smithy/core@3.42.0
+ - @smithy/types@4.21.0
 
 These packages each contain the following license:
 
@@ -645,10 +645,10 @@ Apache License
 The following npm packages may be included in this product:
 
  - agent-base@9.0.0
- - degenerator@7.0.1
+ - degenerator@7.0.2
  - https-proxy-agent@9.1.0
- - pac-resolver@9.0.1
- - proxy-agent@8.0.2
+ - pac-resolver@9.0.2
+ - proxy-agent@8.0.3
  - socks-proxy-agent@10.1.0
 
 These packages each contain the following license:
@@ -712,7 +712,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 The following npm packages may be included in this product:
 
  - data-uri-to-buffer@8.0.0
- - get-uri@8.0.1
+ - get-uri@8.0.2
 
 These packages each contain the following license:
 
@@ -743,7 +743,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 The following npm package may be included in this product:
 
- - pac-proxy-agent@9.1.0
+ - pac-proxy-agent@9.1.1
 
 This package contains the following license:
 
@@ -832,7 +832,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 The following npm package may be included in this product:
 
- - @aws-sdk/core@3.981.0
+ - @aws-sdk/core@3.981.4
 
 This package contains the following license:
 
@@ -1042,16 +1042,16 @@ Apache License
 
 The following npm packages may be included in this product:
 
- - @aws-sdk/credential-provider-env@3.972.84
- - @aws-sdk/credential-provider-ini@3.973.30
- - @aws-sdk/credential-provider-node@3.972.97
- - @aws-sdk/token-providers@3.1166.0
- - @aws-sdk/types@3.975.1
- - @aws-sdk/xml-builder@3.972.43
- - @smithy/credential-provider-imds@4.5.2
+ - @aws-sdk/credential-provider-env@3.972.88
+ - @aws-sdk/credential-provider-ini@3.973.35
+ - @aws-sdk/credential-provider-node@3.972.102
+ - @aws-sdk/token-providers@3.1188.0
+ - @aws-sdk/types@3.975.2
+ - @aws-sdk/xml-builder@3.972.45
+ - @smithy/credential-provider-imds@4.6.0
  - @smithy/fetch-http-handler@5.8.1
  - @smithy/node-http-handler@4.14.2
- - @smithy/signature-v4@5.7.5
+ - @smithy/signature-v4@5.7.6
 
 These packages each contain the following license:
 
@@ -1261,9 +1261,9 @@ Apache License
 
 The following npm packages may be included in this product:
 
- - @aws-sdk/credential-provider-process@3.972.84
- - @aws-sdk/credential-provider-sso@3.973.28
- - @aws-sdk/credential-provider-web-identity@3.972.90
+ - @aws-sdk/credential-provider-process@3.972.88
+ - @aws-sdk/credential-provider-sso@3.973.32
+ - @aws-sdk/credential-provider-web-identity@3.972.94
 
 These packages each contain the following license:
 
@@ -1473,9 +1473,9 @@ Apache License
 
 The following npm packages may be included in this product:
 
- - @aws-sdk/credential-provider-http@3.972.86
- - @aws-sdk/credential-provider-login@3.972.92
- - @aws-sdk/nested-clients@3.998.3
+ - @aws-sdk/credential-provider-http@3.972.91
+ - @aws-sdk/credential-provider-login@3.972.96
+ - @aws-sdk/nested-clients@3.998.7
 
 These packages each contain the following license:
 
@@ -1485,7 +1485,7 @@ Apache-2.0
 
 The following npm package may be included in this product:
 
- - ip-address@10.7.6
+ - ip-address@10.7.7
 
 This package contains the following license:
 
@@ -1621,7 +1621,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 The following npm package may be included in this product:
 
- - bowser@2.15.0
+ - bowser@2.15.1
 
 This package contains the following license:
 
@@ -1697,12 +1697,11 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 -----------
 
-The following npm packages may be included in this product:
+The following npm package may be included in this product:
 
  - proxy-agent-negotiate@1.1.0
- - quickjs-wasi@2.2.0
 
-These packages each contain the following license:
+This package contains the following license:
 
 MIT
 
@@ -1710,7 +1709,7 @@ MIT
 
 The following npm package may be included in this product:
 
- - netmask@2.1.1
+ - netmask@2.1.2
 
 This package contains the following license:
 
@@ -1740,7 +1739,37 @@ SOFTWARE.
 
 The following npm package may be included in this product:
 
- - undici@6.29.1
+ - quickjs-wasi@3.7.1
+
+This package contains the following license:
+
+MIT License
+
+Copyright (c) 2026 Vercel, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-----------
+
+The following npm package may be included in this product:
+
+ - undici@6.29.2
 
 This package contains the following license:
 
@@ -1882,7 +1911,7 @@ THE SOFTWARE.
 
 The following npm package may be included in this product:
 
- - socks@2.8.10
+ - socks@2.8.11
 
 This package contains the following license:
 
