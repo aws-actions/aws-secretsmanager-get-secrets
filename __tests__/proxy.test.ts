@@ -1,4 +1,5 @@
 import * as core from '@actions/core';
+import { EventEmitter } from 'events';
 import { ProxyAgent } from 'proxy-agent';
 import { NodeHttpHandler } from '@smithy/node-http-handler';
 import {
@@ -232,15 +233,21 @@ describe('getProxyForUrl', () => {
 });
 
 describe('buildProxyRequestHandler', () => {
+    const settings: ProxySettings = { proxyUrl: PROXY_URL, noProxy: '.example.com', source: 'HTTPS_PROXY' };
+
     beforeEach(() => {
         jest.clearAllMocks();
+        buildProxyRequestHandler(settings);
     });
 
+    function routeRequest(url = SM_ENDPOINT) {
+        const req = Object.assign(new EventEmitter(), { protocol: new URL(url).protocol, destroy: jest.fn() });
+        const { getProxyForUrl: resolve } = (ProxyAgent as unknown as jest.Mock).mock.calls[0][0];
+        const proxy = resolve(url, req);
+        return { req, proxy };
+    }
+
     test('Creates a keep-alive ProxyAgent and uses it for both http and https', () => {
-        const settings: ProxySettings = { proxyUrl: PROXY_URL, noProxy: '.example.com', source: 'HTTPS_PROXY' };
-
-        buildProxyRequestHandler(settings);
-
         expect(ProxyAgent).toHaveBeenCalledTimes(1);
         expect(ProxyAgent).toHaveBeenCalledWith({ keepAlive: true, maxSockets: 50, getProxyForUrl: expect.any(Function) });
         const agent = (ProxyAgent as unknown as jest.Mock).mock.instances[0];
@@ -253,14 +260,32 @@ describe('buildProxyRequestHandler', () => {
         });
     });
 
-    test('The agent resolves the proxy per request, honoring no-proxy', () => {
-        const settings: ProxySettings = { proxyUrl: PROXY_URL, noProxy: '.example.com', source: 'HTTPS_PROXY' };
+    test.each([
+        ['https://api.example.com/', ''],
+        ['http://localhost:4566/', PROXY_URL],
+    ])('Routes %s without installing a CONNECT listener', (url, expectedProxy) => {
+        const { req, proxy } = routeRequest(url);
+        expect(proxy).toBe(expectedProxy);
+        expect(req.listenerCount('proxyConnect')).toBe(0);
+    });
 
-        buildProxyRequestHandler(settings);
+    test('Lets the request continue when the proxy answers CONNECT with 200', () => {
+        const { req, proxy } = routeRequest();
 
-        const { getProxyForUrl: resolver } = (ProxyAgent as unknown as jest.Mock).mock.calls[0][0];
-        expect(resolver(SM_ENDPOINT)).toBe(PROXY_URL);
-        expect(resolver('https://api.example.com/')).toBe('');
+        expect(proxy).toBe(PROXY_URL);
+        req.emit('proxyConnect', { statusCode: 200 });
+        expect(req.destroy).not.toHaveBeenCalled();
+    });
+
+    // A proxy can answer with 1xx before a forged 200, so anything that is not exactly 200 has to abort
+    test.each([100, 103, 202, 204, 403, 407, 503])('Aborts the request when the proxy answers CONNECT with %i', (statusCode) => {
+        const { req } = routeRequest('https://localhost:8443/');
+
+        req.emit('proxyConnect', { statusCode });
+        expect(req.destroy).toHaveBeenCalledWith(expect.objectContaining({
+            message: `Proxy CONNECT to localhost:8443 failed with HTTP ${statusCode}`,
+            $metadata: { httpStatusCode: statusCode },
+        }));
     });
 });
 

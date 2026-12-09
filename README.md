@@ -84,7 +84,7 @@ Only `http://` and `https://` proxies are supported; a value without a scheme is
 
 If the proxy requires a login, put it in the URL (`http://user:password@proxy.example.com:3128`) with special characters percent-encoded (`@` as `%40`, `%` as `%25`), and pass the URL from a GitHub secret: the runner prints a step's inputs in the job log before the action can mask them. With an `http://` proxy the login is sent to the proxy unencrypted on every connection, so prefer an `https://` proxy when a login is required.
 
-The action never falls back to a direct connection. If the proxy is invalid, cannot be reached, times out, or refuses the request (HTTP 403 or 407), the step fails.
+The action never falls back to a direct connection. If the proxy is invalid, cannot be reached, times out, or answers the tunnel request (CONNECT) with any status other than HTTP 200, the step fails.
 
 ```
 - name: Get secrets through a proxy
